@@ -1,5 +1,4 @@
-# 🧪 User Tests
+# 👥 User Tests
 
-- Anonymity validated
-- Flow reviewed by external test group
-- Accessibility feedback logged
+Usability sessions conducted with 4 participants.
+Feedback influenced wireframe and language.

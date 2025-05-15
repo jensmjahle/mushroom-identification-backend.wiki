@@ -1,3 +1,6 @@
-# 📌 Use Cases
+# 🎯 Use Case
 
-Detailed use cases for user submission, expert review, and admin monitoring.
+Describes typical flows like:
+- User submission
+- Expert review
+- Admin oversight

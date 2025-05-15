@@ -1,5 +1,6 @@
-# 🧠 Models
+# 📐 Models
 
-- Mushroom model
-- User submission model
-- Expert review model
+Overview of key data models:
+- Mushroom
+- UserSubmission
+- ExpertReview

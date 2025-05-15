@@ -1,5 +1,5 @@
 # 🏛️ Architecture
 
-![Architecture Diagram](architecture.png)
+Architecture diagram and layered overview.
 
-Explanation of the layered architecture including frontend, backend, and authentication.
+_Image to be added here._

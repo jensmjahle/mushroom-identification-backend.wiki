@@ -1,3 +1,7 @@
-# 🔁 Sequence Diagrams
+# 🔄 Sequence Diagrams
 
-Diagrams explaining flow between frontend, backend, and database.
+- User submits images
+- Backend stores metadata-free files
+- Expert processes review
+
+_Sequence diagram placeholder._

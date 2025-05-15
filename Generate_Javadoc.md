@@ -1,6 +1,7 @@
 # 📚 Generate Javadoc
 
+Run from backend root:
+
 ```bash
-cd backend
 ./mvnw javadoc:javadoc
 ```

@@ -1,3 +1,3 @@
 # 🌐 Server
 
-Spring Boot application hosting RESTful endpoints for image submission, identification, and expert review.
+Spring Boot REST API, handles logic for mushroom submission and review.

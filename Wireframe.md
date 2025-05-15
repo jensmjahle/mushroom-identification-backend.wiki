@@ -1,3 +1,8 @@
-# 🖼️ Wireframes
+# 🖼️ Wireframe
 
-Include Figma-based wireframes for all key views.
+Figma-based layout examples for:
+- Submission
+- Confirmation
+- Review admin
+
+_Image links or embedded screenshots to be added._

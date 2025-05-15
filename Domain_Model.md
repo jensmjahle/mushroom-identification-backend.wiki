@@ -1,3 +1,3 @@
 # 🧠 Domain Model
 
-This section defines the core entities and their relationships within the domain.
+This page describes the main entities (User, Mushroom, Request, Review) and their relationships.

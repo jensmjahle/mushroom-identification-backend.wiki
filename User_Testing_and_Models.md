@@ -1,3 +1,3 @@
-# 👥 User Testing and Models
+# 🧪 User Testing and Models
 
-Explanation of how user feedback influenced system design.
+Summary of usability tests and the domain models used.

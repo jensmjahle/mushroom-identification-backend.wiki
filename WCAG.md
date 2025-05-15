@@ -1,3 +1,10 @@
-# ♿ Accessibility - WCAG Compliance
+# ♿ WCAG Accessibility Compliance
 
-Tracking conformance with WCAG 2.1 guidelines.
+Overview of accessibility features and audit results.
+
+Includes:
+- Keyboard nav
+- Contrast ratios
+- ARIA support
+
+See: `WCAG_2.1_Status.md`

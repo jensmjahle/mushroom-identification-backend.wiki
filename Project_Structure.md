@@ -1,3 +1,3 @@
 # 📁 Project Structure
 
-Explanation of folder and module layout for both frontend and backend.
+Details the organization of both frontend (`src/components`, `views`, `services`) and backend (`controller`, `service`, `repository`).

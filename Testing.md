@@ -1,5 +1,5 @@
 # ✅ Testing
 
-- Frontend: Vitest unit tests
-- Backend: JUnit and integration tests
-- Linting and format checks
+- Frontend: Vitest with coverage
+- Backend: JUnit with integration tests
+- Manual testing: submission flow, anonymous protection

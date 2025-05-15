@@ -1,3 +1,5 @@
 # 🗃️ Database Model
 
-PostgreSQL schema including tables for users, mushrooms, and identifications.
+PostgreSQL schema: tables for users, mushrooms, reviews.
+
+_Image or ERD placeholder._

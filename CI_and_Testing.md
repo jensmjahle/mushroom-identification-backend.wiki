@@ -1,3 +1,4 @@
-# 🔄 CI and Testing
+# 🧪 CI and Testing
 
-Explanation of the CI pipeline and testing strategy for the project.
+Overview of CI pipeline and testing approach.
+Links to unit and integration tests.

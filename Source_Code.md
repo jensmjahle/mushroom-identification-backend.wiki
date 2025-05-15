@@ -1,6 +1,6 @@
 # 💻 Source Code
 
-Links to key frontend and backend components.
+Main frontend: `src/`
+Main backend: `src/main/java/...`
 
-- Frontend: `src/components`, `src/views`
-- Backend: `controller`, `service`, `repository`
+Use VSCode or IntelliJ for development.

@@ -1,3 +1,3 @@
 # 📑 Requirements Document
 
-Full documentation of business needs and technical requirements for the platform.
+Complete set of business requirements and constraints for implementation.

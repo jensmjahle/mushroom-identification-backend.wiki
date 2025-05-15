@@ -1,4 +1,6 @@
-# 🧪 Continuous Integration
+# 🔁 Continuous Integration
 
-- GitHub Actions for backend and frontend
-- Build + test + deploy jobs
+GitHub Actions pipeline:
+- Lint check
+- Unit test
+- Build and deploy

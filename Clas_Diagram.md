@@ -1,5 +1,5 @@
 # 🧬 Class Diagram
 
-Class diagrams for the backend domain layer.
+Backend domain model and database interaction.
 
-(Insert diagrams here)
+_Image or diagram placeholder._
