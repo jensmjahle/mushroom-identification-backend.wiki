@@ -1,7 +1,8 @@
 # 🔐 Security
 
-- Auth0 integration for role-based access
-- No personal data stored
-- HTTPS enforced
-- EXIF metadata stripped
-- OWASP compliance
+- JWT authentication and role-based access control
+- No personal information stored
+- EXIF metadata stripped from all uploads
+- SQL Injection & XSS mitigated via validation
+- HTTPS recommended in production
+- CORS configured for frontend
