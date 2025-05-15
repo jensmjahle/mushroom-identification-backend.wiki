@@ -1,12 +1,8 @@
-## Arkitecture
-## Project Structure
-## Clas Diagram
-## Server
-## Database Model
-## Source Code
-## Installation
-## CI and Testing
-### CI
-### Testing
-## Security
-## Generate Javadoc
+# 🛠️ System Overview
+
+The system consists of a Vue frontend, Spring Boot backend, and a PostgreSQL database.
+
+- Frontend: Vue 3 + Tailwind
+- Backend: Spring Boot
+- Auth: Auth0
+- Storage: S3-compatible blob storage (optional)

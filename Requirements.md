@@ -1,8 +1,3 @@
-## User Stories
-Put userstories here
+# 📋 Requirements
 
-## Domain Model
-Put domainmodel here
-
-## Requirements Document
-Put requirements document here
+This document outlines the functional and non-functional requirements for the Mushroom Identification Platform.
