@@ -1,23 +1,96 @@
-# CI and Testing
+# 🧪 CI and Testing
 
-The development process incorporates a CI/CD pipeline to ensure consistent build quality and rapid delivery.
+Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iteration speed throughout the development lifecycle. All code must pass linting, formatting, unit tests, and (for some branches) integration tests before merging.
 
-### CI Pipeline Overview
-- **Tools used:** GitHub Actions
-- **Stages:**
-  - Install dependencies
-  - Lint and format check (ESLint for Vue, Checkstyle for Java)
-  - Unit test execution (Vitest for frontend, JUnit for backend)
-  - Integration testing
+---
 
-### Testing Approach
-- **Frontend:**
-  - Unit tests for each component using [Vitest](https://vitest.dev/)
-  - Integration tests covering user flows with Cypress
-- **Backend:**
-  - Unit tests for services and controllers using [JUnit](https://junit.org/)
-  - Integration tests using Spring Boot’s `@SpringBootTest`
+## 🔁 CI Pipeline Overview
 
-### Links to Tests
+- **Tool:** [GitHub Actions](https://docs.github.com/en/actions)
+- **Pipeline Stages:**
+  1. **Install dependencies:** `npm ci` (frontend) and `mvn clean install` (backend)
+  2. **Unit testing:** 
+     - Frontend: Vitest (`npm run test:unit`)
+     - Backend: JUnit (`mvn test`)
+  3. **Code coverage enforcement**
+  4. **Integration testing:** 
+     - Frontend: Cypress (triggered manually or on release branches)
+     - Backend: Spring Boot integration tests with `@SpringBootTest`
+
+> 📸 **[Insert Screenshot 1: CI run from GitHub Actions dashboard here]**
+
+---
+
+## 🧪 Testing Approach
+
+### Frontend
+
+- **Unit tests:** Written with [Vitest](https://vitest.dev/), colocated with components under `src/__tests__`.
+- **E2E/Integration tests:** Written in [Cypress](https://www.cypress.io/). Located under `cypress/e2e`.
+
+### Backend
+
+- **Unit tests:** Use [JUnit 5](https://junit.org/junit5/) and Mockito for service and controller logic.
+- **Integration tests:** Based on `@SpringBootTest`, testing REST API endpoints and service wiring.
+
+---
+
+## ▶️ Running Tests
+
+### Frontend (Vue + Vite)
+
+```bash
+# Install dependencies
+npm install
+
+# Run ESLint
+npm run lint
+
+# Run unit tests
+npm run test:unit
+
+# View coverage
+npm run coverage
+```
+
+> 📸 **[Insert Screenshot 2: Vitest coverage summary here]**
+
+### Cypress (E2E Tests)
+
+Cypress is not included in the default install. Follow these steps:
+
+```bash
+# Step 1: Install Cypress
+npm install cypress --save-dev
+
+# Step 2: Open Cypress UI
+npx cypress open
+
+# Step 3: Run tests in terminal
+npx cypress run
+```
+
+Cypress tests are located in: `cypress/e2e`
+
+> 📸 **[Insert Screenshot 3: Cypress UI running a test suite here]**
+
+---
+
+### Backend (Spring Boot)
+
+```bash
+# Run unit and integration tests
+mvn test
+
+# To generate coverage report (JaCoCo)
+mvn jacoco:report
+```
+
+> 📸 **[Insert Screenshot 4: JaCoCo HTML report coverage summary here]**
+
+---
+
+## 🔗 Links to Test Code
+
 - [Frontend unit tests](https://github.com/jensmjahle/mushroom-identification-frontend/tree/main/src/__tests__)
 - [Backend tests](https://github.com/jensmjahle/mushroom-identification-backend/tree/main/src/test)
