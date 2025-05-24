@@ -1,4 +1,4 @@
-# Non-Functional Requirements
+# 🫲 Non-Functional Requirements
 
 ### Performance
 - Handle 100+ concurrent users without performance degradation.
