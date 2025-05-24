@@ -18,5 +18,5 @@ The development process incorporates a CI/CD pipeline to ensure consistent build
   - Integration tests using Spring Boot’s `@SpringBootTest`
 
 ### Links to Tests
-- [Frontend unit tests](https://github.com/group69/mushroom-identification-frontend/tree/main/src/__tests__)
-- [Backend tests](https://github.com/group69/mushroom-identification-backend/tree/main/src/test)
+- [Frontend unit tests](https://github.com/jensmjahle/mushroom-identification-frontend/tree/main/src/__tests__)
+- [Backend tests](https://github.com/jensmjahle/mushroom-identification-backend/tree/main/src/test)
