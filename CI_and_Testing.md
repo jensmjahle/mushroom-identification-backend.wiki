@@ -1,3 +1,5 @@
+# CI and Testing
+
 The development process incorporates a CI/CD pipeline to ensure consistent build quality and rapid delivery.
 
 ### CI Pipeline Overview
