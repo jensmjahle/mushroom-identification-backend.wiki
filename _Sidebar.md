@@ -6,7 +6,7 @@
   - [Functional Requirements](Functional_Requirements)
   - [Non-functional Requirements](Non-Functional_Requirements)
 - [User Testing & Models](User_Testing_and_Models)
-  -[User Tests](User_Tests)
+  - [User Tests](User_Tests)
   - [Sequence Diagram](Sequence_Diagram)
   - [Wireframes](Wireframes)
 - [Vision Document](Vision_Document)
