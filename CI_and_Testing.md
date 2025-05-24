@@ -1,6 +1,6 @@
 # 🧪 CI and Testing
 
-Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iteration speed throughout the development lifecycle. All code must pass linting, formatting, unit tests, and (for some branches) integration tests before merging.
+Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iteration speed throughout the development lifecycle. All code must pass unit tests and integration tests before being merged into the main branch.
 
 ---
 
@@ -8,7 +8,7 @@ Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iter
 
 - **Tool:** [GitHub Actions](https://docs.github.com/en/actions)
 - **Pipeline Stages:**
-  1. **Install dependencies:** `npm ci` (frontend) and `mvn clean install` (backend)
+  1. **Install dependencies:** `npm install` (frontend) and `mvn clean install` (backend)
   2. **Unit testing:** 
      - Frontend: Vitest (`npm run test:unit`)
      - Backend: JUnit (`mvn test`)
@@ -17,7 +17,8 @@ Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iter
      - Frontend: Cypress (triggered manually or on release branches)
      - Backend: Spring Boot integration tests with `@SpringBootTest`
 
-> 📸 **[Insert Screenshot 1: CI run from GitHub Actions dashboard here]**
+<img width="983" alt="Screenshot 2025-05-24 at 17 56 06" src="https://github.com/user-attachments/assets/d6e99ab5-b24a-4294-ae60-36d1082b5aa0" />
+
 
 ---
 
@@ -42,9 +43,6 @@ Our platform uses a CI/CD pipeline to ensure quality, consistency, and fast iter
 ```bash
 # Install dependencies
 npm install
-
-# Run ESLint
-npm run lint
 
 # Run unit tests
 npm run test:unit
