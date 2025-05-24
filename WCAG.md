@@ -108,9 +108,8 @@ All text uses rem-based sizing and scales naturally with browser zoom. No overla
 
 
 ### 2.1.1 Keyboard Accessible – ✅ Fulfilled  
-All functionality is operable by keyboard. Focus states are clearly visible and logica
+All functionality is operable by keyboard. Focus states are clearly visible and logical tab navigation is preserved.  
 <img width="502" alt="WCAG 2 1 1 from Bachelor Thesis" src="https://github.com/user-attachments/assets/5f7ba2d9-4b4f-4407-9817-f50a6f3811ab" />
-l tab navigation is preserved.  
 
 
 ### 2.4.4 Link Purpose (In Context) – ✅ Fulfilled  
