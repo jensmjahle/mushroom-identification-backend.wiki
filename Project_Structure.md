@@ -4,12 +4,19 @@
 ```
 src/
 ├── main/java/ntnu/idi/mushroomidentificationbackend/
+│   ├── config/
 │   ├── controller/
-│   ├── service/
-│   ├── repository/
-│   ├── model/
 │   ├── dto/
+│   ├── exception/
 │   ├── handler/
+│   ├── listener/
+│   ├── mapper/
+│   ├── model/
+│   ├── repository/
+│   ├── security/
+│   ├── service/
+│   ├── task/
+│   ├── util/
 └── resources/
     ├── application.properties
     ├── static/
@@ -17,12 +24,20 @@ src/
 
 ## Frontend
 ```
-src/
-├── components/
-├── views/
-├── router/
-├── locales/
+public/
 ├── assets/
+├── content/
+└── themes/
+src/
+├── assets/
+├── components/
+├── composables/
+├── config/
+├── layouts/
+├── locales/
+├── router/
+├── service/
 ├── store/
 ├── utils/
+├── views/
 ```
