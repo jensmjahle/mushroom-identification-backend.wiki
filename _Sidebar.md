@@ -1,4 +1,5 @@
 - [Home](Home)
 - **Requirements**
 - [Requirements](Requirements)
-  - [User Stories](Requirements/User_Stories)
+ - [User Stories](Requirements/User_Stories)
+ - [Non-functional Requirements](Requirements/Non-Functional Requirements) 
