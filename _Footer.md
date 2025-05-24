@@ -1,6 +1,6 @@
 ---
 **Version**: 1.0 · **Last updated**: 2025-05-24  
-© 2025 Mushroom ID Team · [License: MIT](LICENSE.md)  
+© 2025 Mushroom Identification Team · [License: MIT](LICENSE.md)  
 
 **Repositories:**  
 - Frontend: [mushroom-identification-frontend](https://github.com/jensmjahle/mushroom-identification-frontend)  
