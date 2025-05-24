@@ -86,7 +86,7 @@ mvn jacoco:report
 ## Test Coverage Backend
 ![image](https://github.com/user-attachments/assets/e92c7815-7fc4-49be-bac3-d0c249309a4a)
 
-## Test Coverage Service
+## Test Coverage Backend Service
 ![image](https://github.com/user-attachments/assets/756e3af7-923c-454d-a649-04873cc0de00)
 
 
