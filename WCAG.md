@@ -83,39 +83,50 @@ Our application was developed with a focus on accessibility, guided by the Web C
 
 ### 1.1.1 Non-text Content – ✅ Fulfilled  
 All functional icons and interactive elements are paired with descriptive text or ARIA attributes. Image uploads are clearly described with instructional hints.  
-📷 *Screenshot: Text alternatives for image content*
+<img width="1254" alt="WCAG 1 1 1" src="https://github.com/user-attachments/assets/12d8419a-0804-409f-8034-2d37e5d8517c" />
+
 
 ### 1.3.1 Info and Relationships – ✅ Fulfilled  
 The layout uses semantic structure and grouping. Inputs, labels, and sections are logically arranged using Vue components and accessible HTML.  
-📷 *Screenshot: Logical structure and labels*
+<img width="1254" alt="WCAG 1 3 1 from Bachelor Thesis" src="https://github.com/user-attachments/assets/3734e95f-714c-44a0-bb00-fa9e031d28cd" />
+
 
 ### 1.3.2 Meaningful Sequence – ✅ Fulfilled  
-The submission process is step-based and linear. Components follow a meaningful keyboard and visual order.  
-📷 *Screenshot: Step-by-step submission interface*
+The submission process is step-based and linear. Components follow a meaningful
+<img width="1254" alt="WCAG 1 3 2" src="https://github.com/user-attachments/assets/e092d92e-1149-48e6-8a0c-280f1aed1527" />
+ keyboard and visual order.  
+
 
 ### 1.4.3 Contrast (Minimum) – ✅ Fulfilled  
 Tailwind-based theme uses accessible color variables ensuring readability across themes.  
-📷 *Screenshot: High contrast in light and dark mode*
+<img width="1371" alt="WCAG 1 4 3" src="https://github.com/user-attachments/assets/69d5ce8a-e45d-411f-b157-4d235f05388b" />
+
 
 ### 1.4.4 Resize Text – ✅ Fulfilled  
 All text uses rem-based sizing and scales naturally with browser zoom. No overlapping or content loss observed.  
-📷 *Screenshot: Text remains readable after zoom*
+<img width="1512" alt="WCAG 1 4 4 from Bachelor Thesis" src="https://github.com/user-attachments/assets/bfda6f4f-2e7b-400e-b7ab-c8a4da2c00fa" />
+
 
 ### 2.1.1 Keyboard Accessible – ✅ Fulfilled  
-All functionality is operable by keyboard. Focus states are clearly visible and logical tab navigation is preserved.  
-📷 *Screenshot: Keyboard focus on interactive element*
+All functionality is operable by keyboard. Focus states are clearly visible and logica
+<img width="502" alt="WCAG 2 1 1 from Bachelor Thesis" src="https://github.com/user-attachments/assets/5f7ba2d9-4b4f-4407-9817-f50a6f3811ab" />
+l tab navigation is preserved.  
+
 
 ### 2.4.4 Link Purpose (In Context) – ✅ Fulfilled  
 Buttons and links include clear text labels, avoiding ambiguous references like “click here”.  
-📷 *Screenshot: Descriptive link labels*
+<img width="1026" alt="WCAG 2 4 4 from Bachelor Thesis" src="https://github.com/user-attachments/assets/9290ab1a-a0eb-4465-914d-65c4d765a2b3" />
+
 
 ### 3.3.1 Error Identification – ✅ Fulfilled  
 Form errors are clearly communicated, both visually and textually, e.g., missing comment or mushrooms.  
-📷 *Screenshot: Validation error message display*
+<img width="1026" alt="WCAG 3 3 1 from Bachelor Thesis" src="https://github.com/user-attachments/assets/52814884-eb0c-41bd-9454-1a8b6839a8b9" />
+
 
 ### 3.3.2 Labels or Instructions – ✅ Fulfilled  
 Each form field includes clear labels or placeholders, and instructional tips are accessible throughout the submission.  
-📷 *Screenshot: Placeholder and tooltip for inputs*
+<img width="720" alt="WCAG 3 3 2 from Bachelor Thesis" src="https://github.com/user-attachments/assets/ed370796-6cbb-45c3-ae31-1b6ed87a110f" />
+
 
 ---
 
