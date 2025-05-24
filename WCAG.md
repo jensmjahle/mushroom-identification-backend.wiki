@@ -12,8 +12,6 @@ This document summarizes the accessibility status of our anonymous mushroom iden
 
 ---
 
-## ✅ Legend
-
 | Emoji | Meaning              |
 |-------|----------------------|
 | ✅    | Fully compliant      |
