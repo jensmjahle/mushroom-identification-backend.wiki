@@ -9,7 +9,6 @@ The development process incorporates a CI/CD pipeline to ensure consistent build
   - Lint and format check (ESLint for Vue, Checkstyle for Java)
   - Unit test execution (Vitest for frontend, JUnit for backend)
   - Integration testing
-  - Build and deploy (if all steps pass)
 
 ### Testing Approach
 - **Frontend:**
