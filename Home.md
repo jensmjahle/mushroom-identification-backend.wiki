@@ -6,8 +6,8 @@ Welcome to the WIKI for the Mushroom Identification Platform, developed as our b
 
 ## 🧑‍💻 Development Team
 Feel free to contact us if you have any questions.
-* [Anders Emil Bergan](https://github.com/anderebe)
-* [Jens Martin Jahle](https://github.com/jensmjahle)
+- [Anders Emil Bergan](https://github.com/anderebe) · anderse@ntnu.no  
+- [Jens Martin Jahle](https://github.com/jensmjahle) · jahlejensmartin@gmail.com 
 
 ## 🧭 Wiki Structure
 Use the sidebar to navigate technical documentation, system design, testing, and accessibility.
