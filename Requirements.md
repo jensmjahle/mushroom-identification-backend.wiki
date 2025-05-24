@@ -1,3 +1,5 @@
+# Functional and Non-Functional Requirements
+
 This page outlines the **functional** and **non-functional** requirements for the anonymous web-based platform for psychoactive mushroom identification. These are based on the platform's goals of reducing harm through expert-verified identification and anonymous communication.
 
 ---
