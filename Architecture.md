@@ -8,24 +8,23 @@ flowchart TD
     user[User]
   end
 
-  subgraph ExpertSide[Admin / Expert Side]
-    admin[Admin]
-  end
-
   subgraph Platform[Platform]
     web[Vue Web Interface]
     backend[Spring Boot Backend]
     queue[Request Queue]
     chat[STOMP over WebSocket]
-    storage[(Image, Mushroom, Message, UserRequest)]
-    stats[(Statistics)]
+    storage[(Image & Data Storage)]
+  end
+
+  subgraph ExpertSide[Expert/Admin Side]
+    expert[Mycologist / Admin]
   end
 
   user --> web
-  admin --> web
   web --> backend
   backend --> queue
   backend --> chat
   backend --> storage
-  backend --> stats
+  expert --> web
+  expert --> chat
 ```
