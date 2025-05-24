@@ -51,7 +51,7 @@ npm run test:unit
 npm run coverage
 ```
 
-> 📸 **[Insert Screenshot 2: Vitest coverage summary here]**
+![image](https://github.com/user-attachments/assets/3339ab70-9afb-4bf9-b018-7904b2a62144)
 
 ### Cypress (E2E Tests)
 
@@ -70,7 +70,7 @@ npx cypress run
 
 Cypress tests are located in: `cypress/e2e`
 
-> 📸 **[Insert Screenshot 3: Cypress UI running a test suite here]**
+![image](https://github.com/user-attachments/assets/b24ff380-4a95-440c-afb2-a7509e8c5021)
 
 ---
 
@@ -83,8 +83,13 @@ mvn test
 # To generate coverage report (JaCoCo)
 mvn jacoco:report
 ```
+## Test Coverage Backend
+![image](https://github.com/user-attachments/assets/e92c7815-7fc4-49be-bac3-d0c249309a4a)
 
-> 📸 **[Insert Screenshot 4: JaCoCo HTML report coverage summary here]**
+## Test Coverage Service
+![image](https://github.com/user-attachments/assets/756e3af7-923c-454d-a649-04873cc0de00)
+
+
 
 ---
 
