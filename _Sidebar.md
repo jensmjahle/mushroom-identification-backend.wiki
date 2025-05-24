@@ -1,4 +1,4 @@
 - [Home](Home)
 - **Requirements**
-[Requirements](Requirements)
-[User Stories](User Stories)
+- [Requirements](Requirements)
+- [User Stories](User Stories)
