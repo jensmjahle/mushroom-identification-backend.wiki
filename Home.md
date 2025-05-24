@@ -2,8 +2,9 @@
 Welcome to the official wiki for the Mushroom Identification Platform. This application allows users to submit photos of mushrooms anonymously for expert identification.
 
 ## 🧑‍💻 Development Team
-* Anders Emil Bergan
-* Jens Martin Jahle
+Feel free to contact us if you have any questions.
+* [Anders Emil Bergan](https://github.com/anderebe)
+* [Jens Martin Jahle](https://github.com/jensmjahle)
 
 ## 🧭 Wiki Structure
 Use the sidebar to navigate technical documentation, system design, testing, and accessibility.
