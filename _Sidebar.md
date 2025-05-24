@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Requirements](Requirements)
-  - [User Stories](Requirements/User_Stories)
+  - [User Stories]User Stories)
   - [Domain Model](Domain Model)
   - [Requirements Document](Requirements Document)
   - [Functional Requirements](Functional Requirements)
