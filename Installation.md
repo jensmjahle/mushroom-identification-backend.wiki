@@ -33,7 +33,7 @@ DB_USERNAME=your_db_user
 DB_PASSWORD=your_db_password
 ```
 
-Also define allowed origins for frontend access:
+Also define allowed origins in 'application.properties' for frontend access:
 
 ```properties
 app.cors.allowed-origins=http://localhost:5173
