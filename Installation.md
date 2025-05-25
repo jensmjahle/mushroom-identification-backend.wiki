@@ -3,6 +3,17 @@
 This guide will help you set up both the **frontend** and **backend** for the Mushroom Identification Platform.
 
 ---
+## 🧠 Prerequisites
+
+Before running the system, ensure the following tools are installed:
+
+- Java 21 or higher
+- Node.js (v18 or higher recommended)
+- Maven
+- Docker + Docker Compose (for containerized execution)
+- PostgreSQL (optional, unless using Docker)
+
+---
 
 ## 📦 Backend Setup
 
@@ -68,7 +79,7 @@ cd mushroom-identification-frontend
 Create a `.env` file in the frontend root with the following content:
 
 ```env
-VITE_API_URL=http://localhost:5173
+VITE_API_URL=http://localhost:8080
 ```
 
 This URL should match the address of the backend.
