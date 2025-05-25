@@ -87,11 +87,6 @@ garbageCollectionService.deleteOutdatedData(6);
 ```
 Change `6` to another number if needed (e.g. 12 for one year). This is located in the `GarbageCollectionTask` class. There is currently no configuration property for this – it must be changed in Java code and recompiled.
 
-### Changing File Age for Orphan Image Deletion
-Currently, orphan image folders are deleted based only on whether their associated request exists in the database. **There is no configurable file age check.**
-
-To implement file age-based cleanup, you'll need to modify the method `cleanupOrphanImageDirs()` in the `GarbageCollectionService` to include a timestamp threshold.
-
 ---
 ## Creating the First Admin
 
