@@ -7,7 +7,7 @@
 - Backend:  [mushroom-identification-backend](https://github.com/jensmjahle/mushroom-identification-backend)  
 
 **Maintainers:**  
-- [Anders Emil Bergan](https://github.com/anderebe) · anderse@ntnu.no  
+- [Anders Emil Bergan](https://github.com/anderebe) · anderebe@ntnu.no  
 - [Jens Martin Jahle](https://github.com/jensmjahle) · jahlejensmartin@gmail.com 
 
 **Issue tracker:**  
