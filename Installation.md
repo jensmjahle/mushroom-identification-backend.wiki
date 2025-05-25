@@ -68,7 +68,7 @@ cd mushroom-identification-frontend
 Create a `.env` file in the frontend root with the following content:
 
 ```env
-VITE_API_URL=http://localhost:8080
+VITE_API_URL=http://localhost:5173
 ```
 
 This URL should match the address of the backend.
