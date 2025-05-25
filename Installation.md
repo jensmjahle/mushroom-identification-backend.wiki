@@ -33,18 +33,18 @@ LOOKUP_SALT=your-256-bit-lookup-salt
 
 ### 3. Run the Backend
 
-#### Option A: With Docker
-
-```bash
-docker-compose --env-file .env up --build
-```
-
-#### Option B: With Maven
+#### Option A: With Maven
 
 Make sure environment variables are exported if you're not using Docker:
 
 ```bash
 mvn spring-boot:run
+```
+
+#### Option B: With Docker
+
+```bash
+docker-compose --env-file .env up --build
 ```
 
 The backend will be available at:  
