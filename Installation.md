@@ -1,33 +1,31 @@
-# 🔧 Installation Guide
+# Installation Guide
 
-This guide will help you set up both the **frontend** and **backend** for the Mushroom Identification Platform.
+This guide explains how to set up both the **frontend** and **backend** of the Mushroom Identification Platform.
 
 ---
-## 🧐 Prerequisites
+## Prerequisites
 
-Before running the system, ensure the following tools are installed:
+Before installing and running the system, ensure you have the following tools installed:
 
 - Java 21 or higher
-- Node.js (v18 or higher recommended)
+- Node.js (version 18+ recommended)
 - Maven
-- Docker + Docker Compose (for containerized execution)
+- Docker and Docker Compose
 - PostgreSQL (required)
 
 ---
-## 🗀 Database Setup
+## Database Setup
 
-The backend requires a PostgreSQL database to store user requests and related data.
-
-If you are not using Docker Compose, make sure to:
+The backend requires a PostgreSQL database. If not using Docker Compose:
 
 1. Install PostgreSQL.
-2. Create a database:
+2. Create a database manually:
 
 ```sql
 CREATE DATABASE mushroomdb;
 ```
 
-3. Update your `.env` file accordingly:
+3. Configure `.env` in the backend:
 
 ```env
 DB_URL=jdbc:postgresql://localhost:5432/mushroomdb
@@ -35,102 +33,97 @@ DB_USERNAME=your_db_user
 DB_PASSWORD=your_db_password
 ```
 
-> ⚠️ The backend expects the database to be reachable and initialized before booting up.
-
-Also, don't forget to define allowed origins for CORS in `application.properties`:
+Also define allowed origins for frontend access:
 
 ```properties
 app.cors.allowed-origins=http://localhost:5173
 ```
 
 ---
-## 🕒 Cron Job Configuration
+## Cron Job Configuration
 
-The backend schedules recurring tasks such as file deletion and stats archiving.
-These can be configured in `application.properties`:
+The backend runs several scheduled tasks. You can control them via `application.properties`.
 
-### Database cleanup:
+### Garbage Collection (Database)
 ```properties
 garbage.collection.cron.expression=0 0 1 1 * *
 ```
-> Deletes expired user data on the **1st day of every month at 01:00**.
+Runs on the 1st day of each month at 01:00. Deletes outdated requests. The age threshold is hardcoded to **6 months** inside the `GarbageCollectionTask` class.
 
-### Orphan image cleanup:
+To **disable database deletion entirely**, comment out the `@Scheduled` annotation in `GarbageCollectionTask` or remove the cron expression.
+
+> ⚠️ You must not set this task to run more frequently than once per month. This is not due to performance, but to ensure statistical data integrity.
+
+### Orphan Image Cleanup
 ```properties
 orphan.images.cron.expression=0 0 2 1 * *
 ```
-> Removes unused images on the **1st day of every month at 02:00**.
+Removes image folders not linked to any request, on the 1st of each month at 02:00. **Note:** This only deletes directories whose associated request IDs no longer exist in the database.
 
-### Archive statistics:
+### Statistics Archiving
 ```properties
 statistics.archive.cron.expression=0 0 0 1 * *
 ```
-> Archives old statistics at **midnight on the 1st**.
+Moves old stats to archive on the 1st of each month at 00:00.
 
----
-### ♻️ File Age & Cleanup Settings
+### Customizing Frequency
+To adjust how often each task runs, modify the corresponding cron expression. For example:
 
-- Change how old files must be before deletion:
+- Run every week at midnight on Sunday:
   ```properties
-  cleanup.file-age-days=30
+  garbage.collection.cron.expression=0 0 0 * * 0
   ```
-  > Default is 30 days.
-
-- Disable cleanup entirely:
+- Run daily at 3AM:
   ```properties
-  cleanup.enabled=false
+  orphan.images.cron.expression=0 0 3 * * *
   ```
 
-> ⚠️ Do not reduce cron frequency to less than once per month.
+Again, for database-related jobs, **monthly is the minimum safe interval** due to the way statistics are aggregated.
 
----
-## 👤 Creating the First Admin
-
-When no admin accounts exist, you can manually create the first administrator by:
-
-1. Running the backend.
-2. Sending a POST request to `/api/admin/superuser/create` with a hashed password.
-
-Use the included helper method to generate a secure hash. Example using the `PasswordHasher` utility:
-
+### Changing Age Threshold for Garbage Collection
+The number of months a request must be old before deletion is hardcoded in:
 ```java
-String hash = PasswordHasher.hash("yourPasswordHere");
+garbageCollectionService.deleteOutdatedData(6);
+```
+Change `6` to another number if needed (e.g. 12 for one year). This is located in the `GarbageCollectionTask` class. There is currently no configuration property for this – it must be changed in Java code and recompiled.
+
+### Changing File Age for Orphan Image Deletion
+Currently, orphan image folders are deleted based only on whether their associated request exists in the database. **There is no configurable file age check.**
+
+To implement file age-based cleanup, you'll need to modify the method `cleanupOrphanImageDirs()` in the `GarbageCollectionService` to include a timestamp threshold.
+
+---
+## Creating the First Admin
+
+To create the initial SUPERUSER account:
+
+1. Run the backend with database connected.
+2. Use a tool (e.g., Postman or curl) to send a POST request to:
+
+```
+POST /api/admin/superuser/create
 ```
 
-Then send a JSON payload like this:
+Prepare a password hash first:
 
+```java
+String hash = PasswordHasher.hash("yourPassword");
+```
+
+Example JSON payload:
 ```json
 {
   "username": "admin",
-  "password": "<your-hashed-password>",
+  "password": "<hashed-password>",
   "email": "admin@example.com",
   "role": "SUPERUSER"
 }
 ```
 
-> 🗭️ This endpoint is disabled after the first superuser is created. Use it responsibly.
+This endpoint is only available until the first admin is created.
 
 ---
-## 🗄️ Developer Mode (H2)
-
-For quick development or testing without setting up PostgreSQL, you can run the backend in developer mode using the in-memory H2 database.
-
-### Activate Dev Profile
-
-```bash
-SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run
-```
-
-Or with Docker:
-
-```bash
-SPRING_PROFILES_ACTIVE=dev docker-compose up --build
-```
-
-This mode also disables authentication and allows unrestricted testing.
-
----
-## 📦 Backend Setup
+## Backend Setup
 
 ### 1. Clone the Repository
 
@@ -139,16 +132,13 @@ git clone https://github.com/jensmjahle/mushroom-identification-backend.git
 cd mushroom-identification-backend
 ```
 
-### 2. Environment Configuration
-
-Copy the example environment file and fill in the values:
+### 2. Configure Environment
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env`:
-
+Edit the variables:
 ```env
 DB_URL=jdbc:postgresql://<HOST>:<PORT>/<DB_NAME>
 DB_USERNAME=your_db_user
@@ -159,74 +149,71 @@ LOOKUP_SALT=your-256-bit-lookup-salt
 
 ### 3. Run the Backend
 
-#### Option A: With Maven
-
+#### Option A: Maven
 ```bash
 mvn spring-boot:run
 ```
 
-#### Option B: With Docker
-
+#### Option B: Docker Compose
 ```bash
 docker-compose --env-file .env up --build
 ```
 
-The backend will be available at:  
+Backend runs at:
 ```
 http://localhost:8080
 ```
 
 ---
-## 🎨 Frontend Setup
+## Frontend Setup
 
 ### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/jensmjahle/mushroom-identification-frontend.git
 cd mushroom-identification-frontend
 ```
 
-### 2. Environment Configuration
-
-Create a `.env` file in the frontend root with the following content:
-
+### 2. Configure Environment
 ```env
 VITE_API_URL=http://localhost:8080
 ```
 
-This URL should match the address of the backend.
-
-### 3. Install Dependencies and Run
-
+### 3. Install & Run
 ```bash
 npm install
 npm run dev
 ```
 
-The frontend will be available at:  
+Frontend runs at:
 ```
 http://localhost:5173
 ```
 
 ---
-## 📜 Deployment
+## Deployment
 
-To deploy the system in production:
+To deploy the platform in production:
 
-1. Use a production PostgreSQL instance.
-2. Set environment variables securely via your hosting platform or a `.env` file.
-3. Use HTTPS with proper SSL certificates.
-4. Build frontend assets:
+1. Set up a PostgreSQL server in production.
+2. Use a secure `.env` configuration (don't commit secrets).
+3. Set `spring.profiles.active=prod` in your `application.properties` or via environment variable.
+4. Build the frontend for production:
+
 ```bash
 npm run build
 ```
-5. Serve the built frontend using Nginx, Apache, or any static file server.
-6. Host the backend on a Java-supporting server or container platform.
-7. Set `spring.profiles.active=prod` in production environments.
-8. Update `app.cors.allowed-origins` to reflect your deployed frontend domain.
+
+5. Serve frontend files using a static file server (e.g., Nginx).
+6. Host backend with a Java-supporting server or Docker container (e.g., using Tomcat or cloud instance).
+7. Use HTTPS and firewall.
+8. In production, update the following property:
+
+```properties
+app.cors.allowed-origins=https://your-frontend-domain
+```
 
 ---
-## 📌 Reference
+## References
 
-- [Latest Backend Release](https://github.com/jensmjahle/mushroom-identification-backend/releases)
-- [Latest Frontend Release](https://github.com/jensmjahle/mushroom-identification-frontend/releases)
+- [Backend Releases](https://github.com/jensmjahle/mushroom-identification-backend/releases)
+- [Frontend Releases](https://github.com/jensmjahle/mushroom-identification-frontend/releases)
