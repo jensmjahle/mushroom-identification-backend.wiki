@@ -3,7 +3,7 @@
 This guide will help you set up both the **frontend** and **backend** for the Mushroom Identification Platform.
 
 ---
-## 🧠 Prerequisites
+## 🧐 Prerequisites
 
 Before running the system, ensure the following tools are installed:
 
@@ -14,7 +14,7 @@ Before running the system, ensure the following tools are installed:
 - PostgreSQL (required)
 
 ---
-## 🗐 Database Setup
+## 🗀 Database Setup
 
 The backend requires a PostgreSQL database to store user requests and related data.
 
@@ -46,36 +46,42 @@ app.cors.allowed-origins=http://localhost:5173
 ---
 ## 🕒 Cron Job Configuration
 
-The backend schedules a recurring task to delete expired user data using a cron job. You can change this schedule in `application.properties`:
+The backend schedules recurring tasks such as file deletion and stats archiving.
+These can be configured in `application.properties`:
 
+### Database cleanup:
 ```properties
-cleanup.cron=0 0 0 1 * *
+garbage.collection.cron.expression=0 0 1 1 * *
 ```
+> Deletes expired user data on the **1st day of every month at 01:00**.
 
-This example runs the cleanup on the **first day of every month at midnight**.
-
-Valid formats follow Spring cron expressions. **Do not set a schedule more frequent than once per month**, or you risk violating data retention requirements.
-
-Example alternatives:
-
-- Every second month:
-  ```properties
-  cleanup.cron=0 0 0 1 */2 *
-  ```
-- Every January 1st:
-  ```properties
-  cleanup.cron=0 0 0 1 1 *
-  ```
-
-To change how often the backend checks for expired files and how old files must be to be deleted, add these to `application.properties`:
-
+### Orphan image cleanup:
 ```properties
-cleanup.file-check-interval=PT24H
-cleanup.expiry-threshold=P30D
+orphan.images.cron.expression=0 0 2 1 * *
 ```
+> Removes unused images on the **1st day of every month at 02:00**.
 
-- `file-check-interval`: how often to scan for deletable files (e.g., `PT24H` = once every 24 hours).
-- `expiry-threshold`: how old a file must be before deletion (e.g., `P30D` = 30 days).
+### Archive statistics:
+```properties
+statistics.archive.cron.expression=0 0 0 1 * *
+```
+> Archives old statistics at **midnight on the 1st**.
+
+---
+### ♻️ File Age & Cleanup Settings
+
+- Change how old files must be before deletion:
+  ```properties
+  cleanup.file-age-days=30
+  ```
+  > Default is 30 days.
+
+- Disable cleanup entirely:
+  ```properties
+  cleanup.enabled=false
+  ```
+
+> ⚠️ Do not reduce cron frequency to less than once per month.
 
 ---
 ## 👤 Creating the First Admin
@@ -102,10 +108,10 @@ Then send a JSON payload like this:
 }
 ```
 
-> 🛡️ This endpoint is disabled after the first superuser is created. Use it responsibly.
+> 🗭️ This endpoint is disabled after the first superuser is created. Use it responsibly.
 
 ---
-## 📆 Developer Mode (H2)
+## 🗄️ Developer Mode (H2)
 
 For quick development or testing without setting up PostgreSQL, you can run the backend in developer mode using the in-memory H2 database.
 
@@ -154,8 +160,6 @@ LOOKUP_SALT=your-256-bit-lookup-salt
 ### 3. Run the Backend
 
 #### Option A: With Maven
-
-Make sure environment variables are exported if you're not using Docker:
 
 ```bash
 mvn spring-boot:run
@@ -207,30 +211,19 @@ http://localhost:5173
 ---
 ## 📜 Deployment
 
-To deploy the system in production, you should:
+To deploy the system in production:
 
 1. Use a production PostgreSQL instance.
 2. Set environment variables securely via your hosting platform or a `.env` file.
 3. Use HTTPS with proper SSL certificates.
 4. Build frontend assets:
-
 ```bash
 npm run build
 ```
-
 5. Serve the built frontend using Nginx, Apache, or any static file server.
 6. Host the backend on a Java-supporting server or container platform.
 7. Set `spring.profiles.active=prod` in production environments.
 8. Update `app.cors.allowed-origins` to reflect your deployed frontend domain.
-
----
-## 📜 Notes
-
-- The frontend expects the backend to be running on `localhost:8080`. You can change this via the `VITE_API_URL` variable.
-- The backend uses a PostgreSQL database by default.
-- Both frontend and backend require their own `.env` files.
-- CORS origin must be explicitly allowed via `application.properties`.
-- Deletion cron job must not run more frequently than once per month.
 
 ---
 ## 📌 Reference
