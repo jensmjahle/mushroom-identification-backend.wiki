@@ -15,6 +15,37 @@ Before running the system, ensure the following tools are installed:
 
 ---
 
+## 📆 Database Setup
+
+The backend requires a PostgreSQL database to store user requests and related data.
+
+If you are not using Docker Compose, make sure to:
+
+1. Install PostgreSQL.
+2. Create a database:
+
+```sql
+CREATE DATABASE mushroomdb;
+```
+
+3. Update your `.env` file accordingly:
+
+```env
+DB_URL=jdbc:postgresql://localhost:5432/mushroomdb
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+```
+
+> ⚠️ The backend expects the database to be reachable and initialized before booting up.
+
+Also, don't forget to define allowed origins for CORS in `application.properties`:
+
+```properties
+app.cors.allowed-origins=http://localhost:5173
+```
+
+---
+
 ## 📦 Backend Setup
 
 ### 1. Clone the Repository
@@ -98,11 +129,12 @@ http://localhost:5173
 
 ---
 
-## 📝 Notes
+## 📜 Notes
 
 - The frontend expects the backend to be running on `localhost:8080`. You can change this via the `VITE_API_URL` variable.
 - The backend uses a PostgreSQL database by default. For development/testing, you can switch to H2 by activating the `dev` Spring profile.
 - Both frontend and backend require their own `.env` files.
+- CORS origin must be explicitly allowed via `application.properties`.
 
 ---
 
