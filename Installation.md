@@ -159,11 +159,6 @@ mvn spring-boot:run
 docker-compose --env-file .env up --build
 ```
 
-Backend runs at:
-```
-http://localhost:8080
-```
-
 ---
 ## Frontend Setup
 
@@ -174,6 +169,7 @@ cd mushroom-identification-frontend
 ```
 
 ### 2. Configure Environment
+This url should be the adress to the backend repo
 ```env
 VITE_API_URL=http://localhost:8080
 ```
@@ -182,11 +178,6 @@ VITE_API_URL=http://localhost:8080
 ```bash
 npm install
 npm run dev
-```
-
-Frontend runs at:
-```
-http://localhost:5173
 ```
 
 ---
@@ -206,7 +197,7 @@ npm run build
 5. Serve frontend files using a static file server (e.g., Nginx).
 6. Host backend with a Java-supporting server or Docker container (e.g., using Tomcat or cloud instance).
 7. Use HTTPS and firewall.
-8. In production, update the following property:
+8. In production, update the following property in the backend repo:
 
 ```properties
 app.cors.allowed-origins=https://your-frontend-domain
