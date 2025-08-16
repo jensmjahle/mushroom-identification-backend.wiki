@@ -92,30 +92,35 @@ Change `6` to another number if needed (e.g. 12 for one year). This is located i
 
 To create the initial SUPERUSER account:
 
-1. Run the backend with database connected.
-2. Use a tool (e.g., Postman or curl) to send a POST request to:
+1. First generate a hashed password using the helper class PasswordHashGenerator located in *ntnu.idi.mushroomidentificationbackend.security.PasswordHashGenerator*.
+2. Start the helper class and enter your desired password into the terminal. WARNING: this class does not follow our secure password guidelines, you must make sure you enter a password that follows these guidelines your self
+- Must be at least 8 charachters long
+- Must have at least one capital letter
+- Must have a special charachter like for example !,? or &
+3. Copy the string that is generated in the terminal to your clipboard.
+4. Then the first admin must be entered into the database manually either using SQL querries or thru a database GUI.
 
 ```
-POST /api/admin/superuser/create
+INSERT INTO admin (
+    username,
+    password_hash,
+    email,
+    created_at,
+    firstname,
+    lastname,
+    role
+) VALUES (
+    'admin',
+    '$2a$10$Dow1xG8eT4f5sLrH7YwLNePqE5UO8u4XrXt7d1zHD1MbJ0zG95OYO',
+    'admin@example.com',
+    NOW(),
+    'Ola',
+    'Nordmann',
+    'SUPERUSER'
+);
+
 ```
 
-Prepare a password hash first:
-
-```java
-String hash = PasswordHasher.hash("yourPassword");
-```
-
-Example JSON payload:
-```json
-{
-  "username": "admin",
-  "password": "<hashed-password>",
-  "email": "admin@example.com",
-  "role": "SUPERUSER"
-}
-```
-
-This endpoint is only available until the first admin is created.
 
 ---
 ## Backend Setup
